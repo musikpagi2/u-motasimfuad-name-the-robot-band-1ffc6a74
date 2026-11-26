@@ -2,11 +2,12 @@
 // Writes one line naming a robot band and its hit song to /output/entry.txt.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const bandName = "The 404s";
-const hitSong = "'Love Not Found'";
-const hook = "has been buffering since 2019";
+const parts = [
+  "The 404s",
+  "their hit single 'Love Not Found' has been buffering since 2019",
+];
 
-const LINE = `${bandName} — their hit single ${hitSong} ${hook}.`;
+const LINE = `${parts.join(" — ")}.`;
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, "utf8");
